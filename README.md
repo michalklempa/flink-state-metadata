@@ -1,10 +1,10 @@
 # Flink State Metadata Manipulation
 ## Download
-Download [state-metadata-1.1.0.jar from Maven Central](https://search.maven.org/search?q=a:state-metadata). 
+Download [state-metadata-1.1.1.jar from Maven Central](https://search.maven.org/search?q=a:state-metadata). 
 
 ## Usage
 ```
-usage: java -jar state-metadata-1.1.0.jar --input.file old_metadata --output.file _metadata \
+usage: java -jar state-metadata-1.1.1.jar --input.file old_metadata --output.file _metadata \
   --input.uri s3://old-bucket/old-savepoints/savepoint-b9888f-a23df1784fa3 \
   --output.uri s3://new-bucket/new-savepoints/savepoint-b9888f-a23df1784fa3
 ```
