@@ -10,7 +10,14 @@ usage: java -jar state-metadata-1.1.1.jar --input.file old_metadata --output.fil
 ```
 
 ## Requirements
-Java 8+ and Maven. The tool bundles Flink 1.11 (`flink-runtime`), so it reads and writes Flink 1.11 savepoint metadata; for Flink 1.9 use release 1.0.0.
+Java 8+, and Maven to build.
+
+Pick the release by the Flink version that will start from the relocated savepoint:
+
+- Flink 1.11 or newer: 1.1.1. It bundles Flink 1.11 and writes metadata format version 3, which older Flink cannot read.
+- Flink 1.9 or 1.10: 1.0.0. It bundles Flink 1.9 and writes metadata format version 2.
+
+The tool is for savepoints created by Flink 1.10 or older, which contain absolute URIs. Savepoints created by Flink 1.11 or newer use relative paths and can in most cases be moved as a whole directory without it. The tool fails on them with `Cannot deserialize a RelativeFileStateHandle`.
 
 ## Build
 ```
